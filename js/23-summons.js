@@ -63,7 +63,7 @@ const SUMMON_TIERS = [
     { reqLv: 72, reqCha: 44, fixedCount: 1, cap: 1, ringCap: 1, premium: 1.15, mobs: [
         { n: '黑豹', lv: 63, hp: 2000, aspd: 22, ring: true, proc: [{ kind: 'magic', p: 0.20, name: '地面震裂', ele: 'earth', heavy: 1.6, stun: true }] } ] },
     { reqLv: 76, reqCha: 48, fixedCount: 1, cap: 1, ringCap: 1, premium: 1.3, mobs: [
-        { n: '真‧死亡騎士 冥皇丹特斯', lv: 75, hp: 6000, aspd: 0.8, ring: true, proc: [{ kind: 'magic', p: 0.20, name: '地面震裂', ele: 'earth', heavy: 1.6, stun: true }, { kind: 'magic', p: 0.15, name: '光球', ele: 'none' } ] } ] }
+        { n: '真‧死亡騎士 冥皇丹特斯', lv: 66, hp: 4000, aspd: 10, ring: true, proc: [{ kind: 'magic', p: 0.20, name: '地面震裂', ele: 'earth', heavy: 1.6, stun: true }, { kind: 'magic', p: 0.15, name: '光球', ele: 'none' } ] } ] }
 ];
 const SUMMON_NO_RING_MAX_LV = 52;   // 無戒指：固定召喚「已解鎖最高階」預設怪，上限 52 魔熊階
 
