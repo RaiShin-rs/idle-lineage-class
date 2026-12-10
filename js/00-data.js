@@ -3581,8 +3581,10 @@ const DB = {
         "antharas_nest_3": ["ant_kama_nan", "ant_kama_flame", "ant_earth_wild_dragon"],
         "antharas_lair":   ["ant_earth_wild_dragon"],
         "oblivion_island": ["obli_croc", "obli_werewolf", "obli_sharlob", "obli_arian", "obli_darkelf", "obli_bear", "obli_lizardman", "obli_kasta", "obli_lamia", "obli_lycan", "obli_axetaurus", "obli_troll", "obli_ungoliant", "obli_griffon", "obli_hammertaurus", "obli_harpy", "obli_shapeshifter", "obli_bigcroc", "obli_kastaking", "obli_doro", "obli_aruba", "obli_trollking", "obli_evillizard", "obli_cyclops", "obli_wyvern", "obli_bigtaurus"]
+        // v3.9 地獄
+        "hell_666": ["nm_006", "orc_scout", "cerberus", "arian", "evil_lizard", "succubus", "succubus_queen", "pride_skel_archer", "wyvern", "blackelder", "baphomet", "dk", "nm_034"]
     }
-}; // DB 結尾在這裡
+} // DB 結尾在這裡
 
 // ===== Lv51+ 頭目基礎 HP 曲線 =====
 // 只提高低於同級下限的頭目，不降低既有高血量；卡瑞維持原始 3,000 HP。
