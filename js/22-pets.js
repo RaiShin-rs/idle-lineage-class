@@ -1492,7 +1492,7 @@ function _petAnimApply() {
             let seq = a[act]; if (!seq || !seq[f]) continue;
             let im = el.querySelector('.pet-body'), sh = el.querySelector('.pet-shadow');
 // 開始 增加召喚物時，沒圖示會自動跳到野生怪的動作
-            let fl = a.flat ? ([2, 3, 4].includes(dir) ? -1 : ([0, 6, 7].includes(dir) ? 1 : (p._fl || 1))) : 1;   // 單層圖(無方向)：面向左側(NW/W/SW)時左右鏡像
+            let fl = a.flat ? ([0, 6, 7].includes(dir) ? -1 : ([2, 3, 4].includes(dir) ? 1 : (p._fl || 1))) : 1;   // 單層圖(無方向)：面向左側(NW/W/SW)時左右鏡像
             p._fl = fl;
             let tf = fl < 0 ? 'scaleX(-1)' : '';
             if (im.style.transform !== tf) im.style.transform = tf;
