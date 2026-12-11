@@ -1331,6 +1331,7 @@ function pvpChangeAlignment(delta) {
     let before = pvpClampAlignment(player.alignmentValue);
     player.alignmentValue = pvpClampAlignment(before + delta);
     if (typeof alliesChangeAlignment === 'function') alliesChangeAlignment(delta);
+    if ((before <= PVP_ALIGN_EVIL) !== (player.alignmentValue <= PVP_ALIGN_EVIL) && typeof syncMapSelectors === 'function') syncMapSelectors();   // 😈 邪惡狀態改變 → 重整地圖選單
     return player.alignmentValue - before;
 }
 function _pvpNameRand(rand) {
