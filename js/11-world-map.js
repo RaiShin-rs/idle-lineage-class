@@ -44,7 +44,7 @@ const MAP_CATEGORIES = {
         {v:'necro_king_room',t:'冥法軍王之室',c:'#f87171',needKey:'item_king_key'},
         {v:'assassin_king_room',t:'暗殺軍王之室',c:'#f87171',needKey:'item_king_key'},
         {v:'antaras_lair',t:'安塔瑞斯棲息地',c:'#fb923c'}, {v:'fafurion_lair',t:'法利昂洞穴',c:'#60a5fa'}, {v:'valakas_lair',t:'巴拉卡斯巢穴',c:'#f87171'},
-        {v:'hell_666',t:'巴拉卡斯',c:'#ff0000'}
+        {v:'hell_666',t:'地獄',evilOneOnly:true}
     ],
     // 🗼 傲慢之塔：1樓為入口安全區；其餘一開始皆灰色，2~10樓需擊敗潔尼斯、11樓以上需持有對應傳送符/支配符/移動卷軸
     tower: [
@@ -160,6 +160,9 @@ const MAP_REGIONS = [
     ]},
     { key: 'sherine', label: '席琳神殿', maps: [
         {v:'town_sherine', t:'席琳神殿'}
+    ]},
+    { key: 'hell', label: '地獄', maps: [
+        {v:'hell_666', t:'地獄'}
     ]}
 ];
 // 由地圖 v 找回 MAP_CATEGORIES 的原始定義（顏色/進入條件/原名）
@@ -186,8 +189,10 @@ function regionMapList(rk) {
     }
     return out;
 }
-// 地區在目前模式下是否有可見地圖（經典模式隱藏整個只剩席琳神殿的地區，避免空分類）
-function regionHasVisible(rk) { return regionMapList(rk).some(m => !(m.classicHide && player.classicMode)); }
+// 😈 evilOneOnly：地獄只要變邪惡才看得見、進得去
+function mapEvilOneHidden(m) { return !!(m && m.evilOneOnly && pvpClampAlignment(player.alignmentValue) > PVP_ALIGN_EVIL); }
+// 地區在目前模式下是否有可見地圖（經典模式隱藏整個只剩席琳神殿的地區，避免空分類 增加地獄隱藏）
+function regionHasVisible(rk) { return regionMapList(rk).some(m => !(m.classicHide && player.classicMode) && !mapEvilOneHidden(m)); }
 // ===== 🔧 攻城城池設定（肯特城／風木城；機制相同，僅城門/守護塔/地圖/城堡不同）=====
 const SIEGE_CITY = {
     kent:     { key:'kent',     name:'肯特城', outer:'kent_outer', outerName:'肯特外門區', inner:'kent_inner', innerName:'肯特內城', castle:'town_kent_castle',     castleName:'肯特城', gate:'肯特城門', tower:'肯特守護塔' },
@@ -303,6 +308,7 @@ function mapOptDisabled(m) {
     if (m.affinityReq && (player.flameAffinity || 0) < m.affinityReq) return true;   // 🔥 炎魔謁見所：除完成試煉外，還需炎魔友好度（隱藏值，於魔族神殿擊殺累積）達標
     if (m.prideReq === 'jenis' && !player.prideBeatJenis) return true;
     if (typeof m.prideReq === 'number' && !prideHasTalisman(m.prideReq)) return true;
+    if (mapEvilOneHidden(m)) return true; // 😈 邪惡者（-1000）才看得見、進得去
     return false;
 }
 function populateMapSelect(cat) {
@@ -311,6 +317,7 @@ function populateMapSelect(cat) {
     let list = regionMapList(cat);
     list.forEach(m => {
         if (m.classicHide && player.classicMode) return;   // 🔥 經典模式：隱藏席琳神殿（連選項都不顯示）
+        if (mapEvilOneHidden(m)) return;                   // 😈 非邪惡：隱藏地獄
         let o = document.createElement('option');
         o.value = m.v; o.textContent = m.t;
         if (mapOptDisabled(m)) { o.disabled = true; o.style.color = '#64748b'; }
