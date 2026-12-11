@@ -1358,15 +1358,19 @@ function renderPetTeamHTML() {
 // ---------- 十、狩獵區渲染（八方向閒晃＋朝向攻擊·獨立時鐘·不動 js/09）----------
 let _pet8Cache = {};   // '<form>#<dir>' → {walk,idle,attack,skill,hurt,death, shadow:{...}} | 'probing' | null
 const PET_ANIM_FPS = 8, PET_ANIM_MAXF = 40;
-function _pet8Probe(form, dir) {
+function _pet8Probe(form, dir, flat) {
     let key = form + '#' + dir;
-    if (_pet8Cache[key] !== undefined) return;
-    _pet8Cache[key] = 'probing';
-    let folder = 'assets/anim/' + encodeURIComponent(form) + '/d' + dir + '/';
-    let out = { shadow: {} };
+    if (!flat) { if (_pet8Cache[key] !== undefined) return; _pet8Cache[key] = 'probing'; }
+    let folder = 'assets/anim/' + encodeURIComponent(form) + (flat ? '/' : '/d' + dir + '/');
+    let out = { shadow: {}, flat: !!flat };   // flat＝退回單層資料夾（無方向圖）
     let acts = ['walk', 'idle', 'attack', 'skill', 'hurt', 'death'];
     let pending = acts.length * 2;
-    let finish = () => { if (--pending > 0) return; _pet8Cache[key] = out.idle ? out : null; };
+    let finish = () => {
+        if (--pending > 0) return;
+        if (out.idle) _pet8Cache[key] = out;
+        else if (!flat) _pet8Probe(form, dir, true);   // 沒有方向資料夾 → 退回單層資料夾（原野怪圖）
+        else _pet8Cache[key] = null;
+    };
     let probeSeq = (target, k, pfx, minF) => {   // 🚀 v3.4.37 平行探測（滑動窗口·共用 js/09 _probeFramesWin）
         _probeFramesWin(i => folder + pfx + i + '.png', PET_ANIM_MAXF, minF || 2, frames => { target[k] = frames; finish(); });
     };
@@ -1487,7 +1491,7 @@ function _petAnimApply() {
             }
             let seq = a[act]; if (!seq || !seq[f]) continue;
             let im = el.querySelector('.pet-body'), sh = el.querySelector('.pet-shadow');
-// 開始 增加召喚物時，沒圖示會自動跳到野生怪的動作圖
+// 開始 增加召喚物時，沒圖示會自動跳到野生怪的動作
             let fl = a.flat ? ([2, 3, 4].includes(dir) ? -1 : ([0, 6, 7].includes(dir) ? 1 : (p._fl || 1))) : 1;   // 單層圖(無方向)：面向左側(NW/W/SW)時左右鏡像
             p._fl = fl;
             let tf = fl < 0 ? 'scaleX(-1)' : '';
