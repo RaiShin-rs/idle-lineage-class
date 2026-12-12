@@ -3584,7 +3584,7 @@ const DB = {
         // v3.9 地獄
         "hell_666": ["nm_006", "orc_scout", "cerberus", "arian", "evil_lizard", "succubus", "succubus_queen", "pride_skel_archer", "wyvern", "blackelder", "baphomet", "dk", "nm_034"]
     }
-} // DB 結尾在這裡
+}; // DB 結尾在這裡
 
 // ===== Lv51+ 頭目基礎 HP 曲線 =====
 // 只提高低於同級下限的頭目，不降低既有高血量；卡瑞維持原始 3,000 HP。
