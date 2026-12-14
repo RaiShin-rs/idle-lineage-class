@@ -1,0 +1,18 @@
+/* ===== 非官方轉載橫幅：只改樣式，不動原作者程式碼 =====
+   平常收成頂端一條細線（橫幅仍在畫面上，保留出處標示），
+   滑鼠靠近頂端才降下來；移開就收回。 */
+#_orig_pbar {
+    transform: translateY(calc(-100% + 8px)) !important;
+    transition: transform .25s ease !important;
+}
+#_orig_pbar::after {            /* 在細線下方多一塊隱形感應區，滑鼠不用精準對準細線 */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    height: 12px;
+}
+#_orig_pbar:hover,
+#_orig_pbar:focus-within {
+    transform: translateY(0) !important;
+    transition-delay: .25s !important;   /* 滑鼠快速經過不會誤觸，停留一下才降下 */
+}
