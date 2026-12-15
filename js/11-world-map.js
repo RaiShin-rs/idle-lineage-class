@@ -484,6 +484,11 @@ function updatePrideFloorIndicator() {
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');
+    } else if (cur === 'hell_666') {
+        ind.textContent = '🔥 地獄';   // 😈 地獄：比照遺忘之島／決鬥競技場＝左右下拉全隱藏、只顯示地名（只能用「回村」離開）
+        ind.classList.remove('hidden');
+        if (sel) sel.classList.add('hidden');
+        if (cat) cat.classList.add('hidden');
     } else if (SANCTUARY_MAP_NAMES[cur]) {
         ind.textContent = SANCTUARY_MAP_NAMES[cur];   // 🌑 v3.4.7 黑暗妖精聖地3隱藏圖：比照傲慢之塔/遺忘之島＝隱藏左右下拉、只顯示地名（只能用「回村」離開）
         ind.classList.remove('hidden');
