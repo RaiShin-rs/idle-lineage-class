@@ -3603,7 +3603,7 @@ const DB = {
         "antharas_lair":   ["ant_earth_wild_dragon"],
         "oblivion_island": ["obli_croc", "obli_werewolf", "obli_sharlob", "obli_arian", "obli_darkelf", "obli_bear", "obli_lizardman", "obli_kasta", "obli_lamia", "obli_lycan", "obli_axetaurus", "obli_troll", "obli_ungoliant", "obli_griffon", "obli_hammertaurus", "obli_harpy", "obli_shapeshifter", "obli_bigcroc", "obli_kastaking", "obli_doro", "obli_aruba", "obli_trollking", "obli_evillizard", "obli_cyclops", "obli_wyvern", "obli_bigtaurus"],
         // v3.9 地獄
-        "hell_666": ["nm_006", "orc_scout", "cerberus", "arian", "evil_lizard", "succubus", "succubus_queen", "pride_skel_archer", "wyvern", "blackelder", "baphomet", "dk", "nm_034"]
+        "hell_666": ["nm_006", "orc_scout", "cerberus", "arian", "evil_lizard", "succubus", "succubus_queen", "pride_skel_archer", "wyvern", "blackelder", "baphomet", "dk", "nm_034", "ifrit", "phoenix"]
     }
 }; // DB 結尾在這裡
 
